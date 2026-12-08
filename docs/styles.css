@@ -74,7 +74,7 @@ img { max-width: 100%; display: block; }
 .hero-copy { position: relative; z-index: 2; max-width: 650px; }
 .kicker { display: flex; align-items: center; gap: 11px; font: 9px var(--mono); letter-spacing: .19em; color: var(--copper); text-transform: uppercase; }
 .kicker-line { display: inline-block; width: 38px; height: 1px; background: var(--copper); }
-.hero h1 { margin: 24px 0 24px; font-family: var(--serif); font-weight: 500; font-size: clamp(52px, 6.7vw, 92px); line-height: 1.02; letter-spacing: -.055em; color: var(--ink); }
+.hero h1 { margin: 24px 0 24px; font-family: var(--serif); font-weight: 500; font-size: clamp(50px, 6.2vw, 86px); line-height: 1.02; letter-spacing: -.055em; color: var(--ink); }
 .hero h1 em { font-style: normal; color: var(--copper); white-space: nowrap; }
 .lede { max-width: 430px; color: var(--ink-3); font-size: 13px; line-height: 1.95; letter-spacing: .015em; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 32px; }
