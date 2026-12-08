@@ -20,11 +20,13 @@
     reveal.forEach((el) => el.classList.add('in'));
   }
 
-  const releaseApi = 'https://api.github.com/repos/3554927801/naicha-workshop-releases/releases/latest';
+  const releaseApi = 'https://api.github.com/repos/3554927801/naicha-workshop-releases/releases?per_page=20';
   fetch(releaseApi, { headers: { Accept: 'application/vnd.github+json' } })
     .then((response) => response.ok ? response.json() : null)
-    .then((release) => {
-      if (!release || !Array.isArray(release.assets)) return;
+    .then((releases) => {
+      if (!Array.isArray(releases)) return;
+      const release = releases.find((item) => Array.isArray(item.assets) && item.assets.some((asset) => asset.name.startsWith('NaiChaWorkshop-Setup-')) && item.assets.some((asset) => asset.name.endsWith('.apk')));
+      if (!release) return;
       const version = String(release.tag_name || '').replace(/^v/, '');
       if (version) {
         document.querySelectorAll('#latest-version, .release-note b').forEach((node) => { node.textContent = version; });
